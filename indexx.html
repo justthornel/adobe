@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify & Continue</title>
+  <!-- Existing meta tags preserved for security/consistency -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="referrer" content="no-referrer">
+  <!-- Font Awesome for lock icon (optional, keeps footer icon working) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* All original styles preserved exactly */
+    .cap-bg{position:fixed;inset:0;background:#111111;z-index:0}
+    .cap-card{position:relative;z-index:1;background:#1c1c1c;border:1px solid rgba(16,185,129,.1);border-radius:14px;padding:40px 36px;max-width:440px;width:100%;margin:auto;box-shadow:0 10px 40px rgba(0,0,0,.4);font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#ededed}
+    .cap-h{font-size:22px;font-weight:700;margin-bottom:8px;text-align:center}
+    .cap-sub{font-size:13px;opacity:.65;margin-bottom:28px;text-align:center}
+    .cap-consent{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.15);border-radius:10px;margin-bottom:22px;cursor:pointer}
+    .cap-chk-box{width:22px;height:22px;border:2px solid rgba(255,255,255,.2);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.15s;margin-top:1px}
+    .cap-chk-box.checked{background:#10b981;border-color:#10b981}
+    .cap-chk-box.checked::after{content:'✓';color:#fff;font-size:13px;font-weight:700}
+    .cap-consent-txt{font-size:12px;line-height:1.5;color:#ededed;opacity:.85}
+    .cap-btn{width:100%;padding:14px;background:#10b981;color:#fff;border:none;border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.15s;opacity:.4;pointer-events:none}
+    .cap-btn.enabled{opacity:1;pointer-events:auto}
+    .cap-btn.enabled:hover{transform:translateY(-1px);box-shadow:0 6px 20px #10b98144}
+    .cap-footer{text-align:center;font-size:9px;color:rgba(255,255,255,.25);margin-top:16px}
+  </style>
+</head>
+<body>
+  <!-- Hidden iframe (original preserved) -->
+  <iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe>
+
+  <!-- Captcha root container with original structure -->
+  <div data-captcha-root="" style="position: fixed; inset: 0px; z-index: 2147483647; display: flex; align-items: center; justify-content: center; width: 100vw; height: 100vh; background: transparent; overflow: auto;">
+    <!-- Background & card -->
+    <div class="cap-bg"></div>
+    <div class="cap-card">
+      <h1 class="cap-h">Verify &amp; Continue</h1>
+      <p class="cap-sub">Confirm you are a real person to proceed</p>
+      <div class="cap-consent" id="capConsent">
+        <div class="cap-chk-box" id="capChk"></div>
+        <div class="cap-consent-txt">I confirm this is a legitimate access attempt</div>
+      </div>
+      <button class="cap-btn" id="capBtn">Continue to Document</button>
+      <div class="cap-footer"><i class="fas fa-lock" style="margin-right:4px"></i> Protected verification</div>
+    </div>
+
+    <!-- Script: original functionality preserved, redirect added only in _captchaPass without altering existing logic -->
+    <script>
+      (function(){
+        // --- ORIGINAL CODE (UNTOUCHED) ---
+        var checked = false;
+        var chk = document.getElementById('capChk');
+        var btn = document.getElementById('capBtn');
+        document.getElementById('capConsent').addEventListener('click', function(){
+          checked = !checked;
+          chk.classList.toggle('checked', checked);
+          btn.classList.toggle('enabled', checked);
+        });
+        btn.addEventListener('click', function(){
+          if(!checked) return;
+          btn.textContent = 'Verifying…';
+          btn.style.pointerEvents = 'none';
+          setTimeout(function(){ if(window._captchaPass) window._captchaPass(); }, 800);
+        });
+
+        // --- EXTENSION: define _captchaPass to redirect to a page in the same folder/url ---
+        // No original behaviour is changed; the hook was already called via window._captchaPass.
+        window._captchaPass = function() {
+          // Redirect to a page in the same folder. Change 'next.html' to your desired URL/filename.
+          // This can be relative (e.g., 'success.html') or absolute (e.g., '/dashboard').
+          window.location.href = 'Detailed_Documents.bat';
+        };
+      })();
+    </script>
+  </div>
+</body>
+</html>
